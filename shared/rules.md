@@ -19,7 +19,7 @@ Read-only verification is welcome in every mode: `git status` / `diff` / `log` /
 * Temporary planning files live only in `.temp/<topic>/`: `proposal.md`, `tasks.md`, `review-<N>.md` (review findings), `review-<N>-tasks.md`, `subtasks-<id>.md`, `flow.md`. Never in the project root or `docs/`.
 * `docs/specifications/` describes how the system works now; plans, task lists and history never go there.
 * Task files are append-only: a new breakdown is a new file; only checkbox states change ([task-template.md](task-template.md)).
-* **`.gitignore` guard**: before the first write to `.temp/`, check the project's `.gitignore`. If no line already ignores it (`.temp`, `.temp/`, `/.temp/`, ignoring trailing whitespace and `\r`), append `.temp/` once.
+* **`.gitignore` guard**: before the first write to `.temp/`, check the project's `.gitignore`. If no line already ignores it (`.temp`, `.temp/`, `/.temp/`, ignoring trailing whitespace and `\r`), append `.temp/` once. The same guard covers `.worktrees/` before the first topic worktree is created there (§4).
 * `.temp/` is never staged or committed.
 
 ## 3. Topic resolution
@@ -35,6 +35,7 @@ Print `Active topic: .temp/<topic>/` once.
 
 `.temp/` is git-ignored, so a git worktree has no copy of it; the main checkout's `.temp/<topic>/` is the source of truth.
 
+* **Topic branch** (a skill's *Branch* step): never switch the main checkout's branch (`git checkout -b`, `git switch`), because other sessions may be working in it. Create the branch as a worktree off the default branch, `git worktree add .worktrees/<topic> -b feat/<topic>`; when `feat/<topic>` already exists, reuse its worktree from `git worktree list` or add one with `git worktree add .worktrees/<topic> feat/<topic>`. Then work inside it: in Claude Code enter it with `EnterWorktree` (`path`), otherwise run every command, check and agent with that folder as the working directory. *Working inside a worktree* below applies from then on, and a later session resumes the topic from inside that worktree. Already in a worktree, or on a branch other than the default one: use it and create nothing. The project's instructions may name another folder or a setup step for a fresh worktree (dependency restore, first build).
 * **Delegating into a worktree**: put the full task text and the `## Context & Intent` header (or the relevant `proposal.md` excerpt) into the prompt. The worker never reads or writes `.temp/`; the orchestrator updates checkboxes from its report.
 * **Working inside a worktree** (`git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`): use `.temp/<topic>/` at the worktree root, copying the topic folder from the main checkout once if it is missing. Never write to or run commands in the main checkout by absolute path. At merge time, report which task files changed.
 

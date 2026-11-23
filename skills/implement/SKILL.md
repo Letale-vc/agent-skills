@@ -17,7 +17,7 @@ Mode: **writes code** (rules §1). The main session orchestrates and writes only
    * one or two concrete changes (small, complexity.md §1) → write the task out per the template, score it and run it as a one-task batch of §2, with no `.temp/` topic;
    * more work → the main session writes `.temp/<topic>/tasks.md` per the template (medium) or hands the goal to `/pas:flow` (large);
    * the design is not settled → gate 2 (rules §5): recommend `/pas:flow <goal>`, which shapes and proposes first.
-5. **Branch**: on `main` / `master` with no branch for the topic, create `feat/<topic>` (`feat/<topic-slug>` with a slug from the goal when there is no topic), before spawning the implementer, and announce it in one line (reversible), unless the project's instructions say otherwise. On any other branch, name it in the start line.
+5. **Branch**: on `main` / `master` with no branch for the topic, create `feat/<topic>` (`feat/<topic-slug>` with a slug from the goal when there is no topic) as a worktree and work inside it (`${CLAUDE_PLUGIN_ROOT}/shared/rules.md` §4, Topic branch), before spawning the implementer, and announce it in one line (reversible), unless the project's instructions say otherwise. Never switch the main checkout's branch. On any other branch or in a worktree, name it in the start line.
 
 ## 2. Run the batch
 
