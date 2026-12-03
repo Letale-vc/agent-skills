@@ -27,7 +27,7 @@ For each pending task, in file order:
 
 1. **Design check**: a task with a `**Design**:` line has no settled design. Stop the batch before it (§3); never write code for it and never skip past it to later tasks.
 2. **Model**: model and effort from the task's score (complexity.md §2); no score → opus `high`; an explicit user instruction wins.
-3. **Spawn** one `pas:implementer` with that model and effort. The prompt carries the full task text, the `## Context & Intent` header (or the relevant `proposal.md` excerpt) and, in a worktree, rules §4. Never this session's reasoning. The agent owns the TDD loop (Red → Green → Verify with the project's check command, circuit breaker) and never runs the full check.
+3. **Spawn** one `pas:implementer` with that model and effort, both always named at spawn (the plugin's spawn guard refuses a spawn without them). The prompt carries the full task text, the `## Context & Intent` header (or the relevant `proposal.md` excerpt) and, in a worktree, rules §4. Never this session's reasoning, and never the agent's own rules restated (TDD loop, no commits, no full check, circuit breaker, report format): its definition has them.
 4. **Check the report**: `Status`, Red evidence or `No new test: <reason>`, `Reuse`, the files changed, the check command and its result. `git diff --stat` must show changes only in the task's Target files and their tests; anything else is resolved before marking.
 5. **Escalate once**: `blocked:` or a red project check from an implementer below opus `high` → rerun on opus `high` and change the task's tag to `high` (complexity.md §2). Blocked again → stop (§3).
 6. **Mark** the task `- [x]` without touching its text; a task the report or the user shows to be obsolete becomes `- [-] ~~**Task N: <Title>**~~ (cancelled: <reason>)`.
@@ -42,7 +42,7 @@ Tasks run one after another: each is a vertical slice that later tasks may build
 * a task is still blocked after escalation, or the same failure survived 3 attempts (gate 5);
 * the user says stop.
 
-**Manual checks** (gate 4) do not stop the batch: finish every automatable task first, then give one short numbered checklist and wait. Stop at a manual check earlier only when the next task depends on its result.
+**Live and manual checks** do not stop the batch: finish every automatable task first. Then run the tasks' `Live check` lines yourself or through a `pas:scout` when the app runs (rules §10), and give one short numbered checklist of what is left for the user (gate 4) and wait. Stop at a check earlier only when the next task depends on its result.
 
 When stopping early, run the full check (§4) on the finished tasks, then report what is done, where the batch stopped and why, and the one question or checklist the user must answer. End the turn.
 
@@ -50,7 +50,7 @@ When stopping early, run the full check (§4) on the finished tasks, then report
 
 1. **Full check**, once, after the last task of the batch: the project's full build-and-test command from its instructions; without one, its build and test commands; without those, skip it and say so. When an implementer already reported the full check green and no file changed since (a one-task batch whose prompt asked for it), read its output instead of running it again.
 2. **Full check red** → `/pas:debug` with the failure output (delegated: `pas:implementer` in debug mode, opus `high`), then the full check again; the same failure after 3 attempts → gate 5.
-3. **Report**: one line per task (done, cancelled, escalated), the full-check result, any pending manual checklist.
+3. **Report**: one line per task (done, cancelled, escalated), the full-check result, the live checks run with their evidence, any pending manual checklist.
 4. **Next step**, announced in one line:
    * small work (no `.temp/` topic) → no review; `/pas:git` (it asks before committing);
    * a task file → `/pas:review` (zero-write, safe);

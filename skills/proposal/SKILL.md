@@ -36,6 +36,7 @@ Write `proposal.md` with the template in §6 up to Section 4:
 
 * **Conflicts**: every place where the intent disagrees with the code, a spec or a library version, with `path:line`. A conflict only the user can settle is gate 2: ask before spawning architects.
 * **Placement**: where each new piece lives, by the project's layout rules and current dependency direction. A new module or package, an extraction, or a dependency arrow pointing the wrong way means the structure itself is open: recommend `/pas:audit structure` first (gate 2), or continue inside the current structure if the user prefers.
+* **UI** (only when the change adds or reshapes something the user sees: a screen, window, overlay or dialog): who uses it and when, the main flow in a few steps, the states (empty, loading, error, disabled) and what shows first, following the project's UI conventions. Architects design against it, and the review checks the result against it.
 * **Reuse**: per new piece, `reuse path:line`, `extract <Name> from path:line + path:line` (note divergences), or `new (searched: <terms>)`.
 
 ## 4. Variants
@@ -65,6 +66,7 @@ Status: draft | <variant> chosen <date>
 - <what changes, for whom, why now>
 - **Success criteria**: <verifiable outcomes>
 - **Out of scope**: <what this topic does not change>
+- **UI** (only for something the user sees): <who and when; main flow in steps; states: empty, loading, error, disabled; what shows first>
 
 ## 2. Conflicts
 - <code / spec / version conflict with `path:line`, or "none found">

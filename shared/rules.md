@@ -31,6 +31,8 @@ Read-only verification is welcome in every mode: `git status` / `diff` / `log` /
 
 Print `Active topic: .temp/<topic>/` once.
 
+**Open topics**: at most four topics with unfinished work at a time. Before opening a fifth, say so in one line and recommend finishing the oldest or moving what is left of it into the project's roadmap (deleting its folder is gate 1).
+
 ## 4. Worktrees
 
 `.temp/` is git-ignored, so a git worktree has no copy of it; the main checkout's `.temp/<topic>/` is the source of truth.
@@ -48,7 +50,7 @@ Stop and ask one short question (recommended answer first, at most three options
 1. **Commit or delete**: `git commit`, `push`, `tag`, destructive git commands, deleting `.temp/<topic>/`.
 2. **Design choice**: requirements conflict with each other, the code or a spec; an architectural ambiguity; a breaking public contract; a new dependency; picking a proposal variant.
 3. **Review findings**: the user picks which findings to fix.
-4. **Manual check**: a step only the user can run or observe (the app, a device, a UI).
+4. **Manual check**: what the agent cannot check with the project's tools (§10).
 5. **Failure**: a build or test failure the circuit breaker could not fix.
 
 After the user answers, restate only the pending decision, not the whole menu.
@@ -85,3 +87,12 @@ Generalize only what has two real users now. A large extraction, a public contra
 * Files in `.temp/` use the chat language. `docs/` and specifications follow the project's existing convention.
 * Commit messages follow the repository's `git log` convention (English Conventional Commits when there is no history).
 * Skill and agent text stays English; user-facing product strings follow the project's rules.
+
+## 10. Live checks
+
+A check that needs the running app is still the agent's work while the project's tools reach it: a live probe or CLI against the running app, its logs, a screenshot. The project's instructions name those tools and how to tell that the app runs.
+
+* **Agent**: runs every check its tools cover, as soon as the app runs, and reports the evidence.
+* **Agent watches, user acts**: when the check needs an action the agent must not take itself (playing, moving or spending on the user's account, anything irreversible), the agent starts the probe in watch mode, asks for that one action, and reads the result itself.
+* **User only** (gate 4): setting up a state the tools cannot create, and judging by eye (layout, feel). Each item is one step, with the signal that it passed and about how long it takes.
+* **App not running**: ask once to start it; only when the user cannot, the live checks join the gate 4 checklist.

@@ -48,6 +48,6 @@ Fix what fails before reporting; a decomposer file that fails is sent back once 
 
 ## 4. Handoff
 
-1. Link the file and list its tasks, one line each: title, model tag, and a `Manual check` or `Design` marker if any.
+1. Link the file and list its tasks, one line each: title, model tag, and a `Live check`, `Manual check` or `Design` marker if any.
 2. In a `/pas:flow` run → return to the flow (a large run clears here; complexity.md §3).
 3. Standalone → the user has not seen the file yet: ask one question, `Start /pas:implement on <file>?` (recommended) or review the breakdown first, and stop the turn.

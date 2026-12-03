@@ -42,7 +42,7 @@ Touch source, tests, `docs/`, other task files, or `.gitignore` beyond the guard
 
 ```text
 <path of the new file>
-Task 1: <title> — <tag> (D<n> V<n> S<n>) [Manual check] [Design]
+Task 1: <title> — <tag> (D<n> V<n> S<n>) [Live check] [Manual check] [Design]
 Task 2: ...
 Assumptions: <list, or none>
 ```
