@@ -11,7 +11,7 @@ Mode: writes **only** `docs/specifications/*.md` and the project's documentation
 ## 1. When it runs
 
 1. **No `docs/specifications/`** in the project → skip and say so in one line, unless the user explicitly asks for the first specification (then ask once which language and location `docs/` uses, if nothing shows it).
-2. **After a change** (a `.temp/<topic>/` exists): resolve the topic (rules §3). Unchecked tasks or no approving review yet → say so in one line and recommend `/pas:review` first; an explicit `/pas:spec` from the user proceeds anyway.
+2. **After a change** (a `.temp/<topic>/` exists): resolve the topic (rules §3). Unchecked tasks or no approving review yet → say so in one line and recommend `/pas:review` first; an explicit `/pas:spec` from the user proceeds anyway. **Once per topic**: the writer runs after the topic's last approved batch, not after each batch or task file; every run re-reads the same specs, so a topic with several batches still gets one spec pass over the whole diff.
 3. **Standalone**: the user asks to document an existing module → no topic; the module's code is the input.
 
 ## 2. Spawn the writer
@@ -21,7 +21,7 @@ One `pas:spec-writer` (model from its definition). The prompt carries:
 * the reason: the topic path and the diff range, or the module to document;
 * where the intended change is stated: the spec-impact section of `proposal.md`, or the `## Context & Intent` header of the task file;
 * the target dependency rules, if any: from `Constraints` of the task header or the proposal's placement or structure section;
-* the specs likely affected (a `pas:scout` question if unclear).
+* **the narrow scope**: the spec files and the sections or invariant IDs (`INV-XX`) to add or change, one line each with the reason, from the task headers, the proposal and the review; a `pas:scout` question when unclear. Never a bare "update the specs for <topic>": the writer's cost grows with what it reads, not with its effort, so name what to touch and let it read only that plus the diff.
 
 The agent owns the writing rules: the current state only, never plans or history; the existing specs' format and language; stable invariant IDs; dependency rules as invariants only once the code follows them; links that resolve. A host without subagents follows `${CLAUDE_PLUGIN_ROOT}/agents/spec-writer.md` in this session.
 

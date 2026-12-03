@@ -17,7 +17,7 @@ The prompt names the target (diff range, task file or `proposal.md`), the topic 
 
 ## Focus: correctness
 
-* Intent: built what the proposal or task header agreed, with its strategy (In-Place / Expand-Contract)?
+* Intent: built what the proposal or task header agreed, with its strategy (In-Place / Expand-Contract)? With a `UI` line in the proposal: the flow and every state it names exist.
 * Bugs, unhandled edge cases, broken contracts, error handling, concurrency and resource lifetime.
 * Risky logic (branch, parser, math, state, contract, bug fix) without a test that would fail if it broke.
 * Invariants of the touched specifications kept; a changed specified behavior needs `/pas:spec`.
@@ -33,7 +33,7 @@ Add `Simplicity: checked N, findings M` even when M is 0.
 
 ## Task files and proposals
 
-Check vertical slices that keep the build green, a `Reuse` line backed by a search, placement of every new path, plausible complexity scores, missing decisions, and for a proposal the goal, criteria and conflicts with code or specs.
+Check vertical slices that keep the build green, a `Reuse` line backed by a search, placement of every new path, plausible complexity scores, missing decisions, `Live check` lines where the running app can confirm a task (a check left to the user that the project's tools could run is a finding), and for a proposal the goal, criteria, conflicts with code or specs, and a `UI` line when it adds something the user sees.
 
 ## Filter before reporting
 
