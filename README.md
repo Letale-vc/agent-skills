@@ -68,12 +68,21 @@ claude plugin update pas@letale-skills
 | [`/pas:shape`](skills/shape/SKILL.md) | read-only | Сира ідея чи нечіткий запит → 2–3 напрямки з рекомендацією, до 5 питань по одному з гіпотезою, блок наміру (мета, критерії успіху, межі). |
 | [`/pas:proposal`](skills/proposal/SKILL.md) | writes `.temp/` | Дизайн великої задачі в `proposal.md`: мета й критерії, конфлікти з кодом і специфікаціями, де живе новий код, 2–3 варіанти від `pas:architect`, таблиця порівняння, вибір користувача. |
 | [`/pas:decompose`](skills/decompose/SKILL.md) | writes `.temp/` | Proposal, знахідки рев'ю чи аудиту, задача на розбиття → новий файл задач з оцінкою складності; ніколи не перезаписує наявні. |
-| [`/pas:implement`](skills/implement/SKILL.md) | writes code | Батч задач без пауз: один `pas:implementer` на задачу, TDD (Red → Green → Verify), чекбокси, повна перевірка (full check) раз на батч, ручні перевірки одним чеклістом наприкінці. |
+| [`/pas:implement`](skills/implement/SKILL.md) | writes code | Батч задач без пауз: один `pas:implementer` на задачу, TDD (Red → Green → Verify), чекбокси, повна перевірка (full check) раз на батч; живі перевірки в запущеному застосунку агент робить сам, користувачу лишається один чекліст того, чого інструменти не можуть. |
 | [`/pas:review`](skills/review/SKILL.md) | writes `.temp/` | Свіжі `pas:reviewer` (один або два паралельно), лише знахідки з упевненістю ≥ 80, вердикт і наступний крок; також рев'ю proposal і файлів задач. |
 | [`/pas:debug`](skills/debug/SKILL.md) | writes code | Reproduce → Localize → Root cause → Fix & guard з регресійним тестом. |
 | [`/pas:spec`](skills/spec/SKILL.md) | writes docs | Оновлює `docs/specifications/` через `pas:spec-writer`, лише якщо в проєкті вони є. |
 | [`/pas:git`](skills/git/SKILL.md) | git operator | План атомарних Conventional Commits, одне підтвердження, захист `.temp/`; наприкінці пропонує видалити завершену `.temp/<topic>/`. |
 | [`/pas:audit`](skills/audit/SKILL.md) | read-only | `code`: баги, безпека, навантаження, код без тестів, дублювання й зайве; `structure`: модулі, напрямок залежностей, що виносити, цільова структура й дорожня карта. Далі — `/pas:decompose` для обраних знахідок. |
+| [`/pas:retro`](skills/retro/SKILL.md) | writes `.temp/` | Звіт ретроспективи (його сам пише хук кожні 10 сесій реальної роботи: моделі й effort за ролями, вартість, ескалації, вердикти рев'ю, переробки з git) → до п'яти пропозицій змін із доказами; нічого не застосовує без вибору користувача. |
+
+### Хуки
+
+* `session-start.sh` (`startup|clear|compact`): незавершені теми `.temp/`, ліміт у 4 теми, новий звіт ретроспективи.
+* `resume-after-clear.sh` (`clear`, `asyncRewake`): будить сесію, що очистилась сама, коли `flow.md` закінчується свіжим `Handoff:`.
+* `retro-hook.sh` (`startup`, `async`): `retro.py --if-due` пише звіт у `${CLAUDE_PLUGIN_DATA}/retro/<проєкт>/` кожні 10 нових сесій реальної роботи (є спавн `pas:implementer`, 3+ правки поза `.temp/` або `git commit`), без LLM.
+* `guard-git.sh` (`Bash|PowerShell`): блокує force push, `reset --hard`, `git clean`, `--no-verify`.
+* `guard-spawn.sh` (`Agent|Task`): відхиляє спавн `pas:implementer` без `model` і `effort`.
 
 ## Агенти
 

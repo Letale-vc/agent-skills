@@ -40,7 +40,7 @@ Without subagents, run each stage skill inline under its own mode; the rest of t
 ## 3. Resume
 
 1. Read `.temp/<topic>/flow.md` and continue at its `Stage` / `Next`.
-2. **Owner**: the last `Log` line is a `Handoff:` line (the previous owner cleared itself, §6) → take over without asking. Ask whether to take over (gate 2) only on evidence of another live session that has not handed off: the host lists the `Owner` session as running, or `flow.md` changed after this session read it; two conductors break the same files. Then write this session into `Owner` (host session name or id, else date and time).
+2. **Owner**: the last `Log` line is a `Handoff:` line (the previous owner cleared itself, §6) → take over without asking. Ask whether to take over (gate 2) only on evidence of another live session that has not handed off: the host lists the `Owner` session as running, or `flow.md` changed after this session read it; two conductors break the same files. Then write this session into `Owner` (host session name or id, else date and time) and append the `Log` line `Taken over`, so the `Handoff:` line no longer ends the file and a later clear does not wake the session for it again.
 3. No `flow.md` → derive the stage from the artifacts (proposal without tasks → `decompose`; unchecked tasks → `implement`; all resolved → `review`) and create it.
 4. The artifacts show later progress than `Stage` (a stage finished outside flow) → the artifacts win: fix the header and add a `Log` line.
 
@@ -62,7 +62,7 @@ Without subagents, run each stage skill inline under its own mode; the rest of t
 | `implement` | `/pas:implement` batch: one `pas:implementer` per task | same |
 | `verify` | the full check, once | same |
 | `review` | `/pas:review`: one `pas:reviewer` | `/pas:review`: two `pas:reviewer` in parallel (correctness; simplicity and conventions) |
-| `spec` | `/pas:spec`, only if specified behavior changed | `/pas:spec` when `docs/specifications/` exists |
+| `spec` | `/pas:spec`, only if specified behavior changed | `/pas:spec` when `docs/specifications/` exists; once per topic, after its last approved batch, with the sections and `INV-XX` to touch named |
 | `git` | `/pas:git` (gate 1) | same |
 
 * **Branch**: on `main` / `master`, create `feat/<topic>` (on the small route `feat/<topic-slug>`, a slug from the goal) as a worktree before the first code change and work inside it (`${CLAUDE_PLUGIN_ROOT}/shared/rules.md` §4, Topic branch); say so in one line. A worktree is reversible and leaves the main checkout on the default branch for parallel sessions.
@@ -75,7 +75,7 @@ Without subagents, run each stage skill inline under its own mode; the rest of t
 After every stage, before the next:
 
 1. Rewrite the `flow.md` header (`Stage`, `Active task file`, `Next`) and append one `Log` line: what the stage produced, the verdict, the full-check result.
-2. Apply the context budget (complexity.md §3). A large run always clears after `decompose`; any run clears at about 300k tokens. To clear: make sure `flow.md` holds everything the next stage needs, append the `Log` line `Handoff: <next step>` just before clearing, give the user the one message to send next (`/pas:flow <topic>`), clear the session, and stop.
+2. Apply the context budget (complexity.md §3). A large run always clears after `decompose`; any run clears at about 300k tokens. To clear: make sure `flow.md` holds everything the next stage needs, append the `Log` line `Handoff: <next step>` just before clearing, clear the session, and stop. Say in one line that the cleared session resumes on its own (the plugin's `clear` hook wakes it when `flow.md` ends with a fresh `Handoff:` line) and that `/pas:flow <topic>` resumes it if it does not.
 3. Otherwise continue with the next stage in the same turn, announced in one line.
 
 ## 7. Gates
